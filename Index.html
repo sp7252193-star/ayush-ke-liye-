@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ani Sharma | Birthday Queen</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #f8e7b0;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --gold: #d4af37;
+  --lightgold: #ffe9a6;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(0,0,0,.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #5b461b;
+  z-index: 10;
+}
+
+nav button {
+  background: transparent;
+  border: 1px solid #9e792b;
+  color: var(--lightgold);
+  padding: 9px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: .3s;
+}
+
+nav button:hover,
+nav button.active {
+  background: var(--gold);
+  color: #080808;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 105px 20px 45px;
+  animation: fade .8s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  letter-spacing: 5px;
+  color: var(--gold);
+  font-size: 11px;
+  margin-bottom: 25px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(45px, 10vw, 90px);
+  line-height: 1.15;
+  background: linear-gradient(90deg,#9e792b,#fff1ad,#d4af37);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+h2 {
+  font-size: clamp(32px, 7vw, 55px);
+  color: var(--lightgold);
+  margin-bottom: 25px;
+}
+
+.subtitle {
+  color: #c3b48c;
+  max-width: 580px;
+  line-height: 2;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.gold-line {
+  width: 100px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.btn {
+  margin: 30px 7px 0;
+  padding: 14px 28px;
+  background: linear-gradient(120deg,#99701e,#f5d779,#a67c25);
+  color: #100d07;
+  border: none;
+  border-radius: 3px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #c79a3b77;
+}
+
+.crown {
+  font-size: 65px;
+  margin-bottom: 20px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-14px); }
+}
+
+.card {
+  border: 1px solid #8d6b2b;
+  background: linear-gradient(145deg,#17130b,#090909);
+  padding: 30px;
+  max-width: 580px;
+  width: 100%;
+  margin: 12px auto;
+  box-shadow: 0 0 30px #b58b2c13;
+}
+
+.memory {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: #f4d77e;
+  margin-bottom: 15px;
+}
+
+.memory-text {
+  color: #c7bda5;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.letter {
+  text-align: left;
+  color: #d4c8a9;
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+.letter strong {
+  color: var(--lightgold);
+}
+
+.heart {
+  color: #d4af37;
+  font-size: 30px;
+  animation: heartbeat 1.5s infinite;
+  margin: 15px;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.35); }
+}
+
+.cake {
+  font-size: 100px;
+  animation: float 2s infinite;
+  margin: 20px;
+  filter: drop-shadow(0 0 15px #d4af3766);
+}
+
+.final-title {
+  font-size: clamp(37px,8vw,70px);
+}
+
+footer {
+  color: #78683f;
+  font-size: 11px;
+  margin-top: 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<nav>
+  <button class="active" onclick="go(0)">01 · Welcome</button>
+  <button onclick="go(1)">02 · Memories</button>
+  <button onclick="go(2)">03 · My Letter</button>
+  <button onclick="go(3)">04 · Surprise</button>
+</nav>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p0">
